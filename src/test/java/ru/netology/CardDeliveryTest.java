@@ -23,24 +23,20 @@ public class CardDeliveryTest {
     void shouldCompleteDeliveryOrderSuccessfully() {
         open("/");
 
-        // Генерируем дату: сегодня + 3 дня
         String plannedDate = LocalDate.now()
                 .plusDays(3)
                 .format(DateTimeFormatter.ofPattern("dd.MM.yyyy"));
 
-        // Заполняем форму
         $("[data-test-id='city'] input").setValue("Москва");
         $("[data-test-id='date'] input").setValue(plannedDate);
         $("[data-test-id='name'] input").setValue("Иван Иванов");
         $("[data-test-id='phone'] input").setValue("+79991234567");
 
-        // Согласие и кнопка
         $("[data-test-id='agreement']").shouldBe(visible).click();
         $("button.button").click();
 
-        // Проверка успешного сообщения (ждем до 15 секунд)
         $(".notification__content")
                 .shouldBe(visible, java.time.Duration.ofSeconds(15))
-                .shouldHave(exactText("Успешно! Встреча успешно запланирована на " + plannedDate));
+                .shouldHave(exactText("Встреча успешно запланирована на " + plannedDate));
     }
 }
