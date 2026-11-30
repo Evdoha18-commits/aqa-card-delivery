@@ -1,0 +1,1 @@
+[![Build Status](https://github.com/Evdoha18-commits/aqa-card-delivery/actions/workflows/gradle.yml/badge.svg)](https://github.com/Evdoha18-commits/aqa-card-delivery/actions/workflows/gradle.yml)

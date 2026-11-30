@@ -1,0 +1,7 @@
+.gradle
+build/
+.idea
+*.iml
+*.class
+*.jar
+!artifacts/*.jar
