@@ -30,7 +30,7 @@ public class CardDeliveryTest {
 
         // Заполняем форму
         $("[data-test-id='city'] input").setValue("Москва");
-        $("[data-test-id='date'] input").clear().setValue(plannedDate);
+        $("[data-test-id='date'] input").setValue(plannedDate);
         $("[data-test-id='name'] input").setValue("Иван Иванов");
         $("[data-test-id='phone'] input").setValue("+79991234567");
 
