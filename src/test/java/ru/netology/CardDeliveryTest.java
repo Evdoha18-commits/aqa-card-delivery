@@ -37,6 +37,6 @@ public class CardDeliveryTest {
 
         $(".notification__content")
                 .shouldBe(visible, java.time.Duration.ofSeconds(15))
-                .shouldHave(exactText("Встреча успешно запланирована на " + plannedDate));
+                .shouldHave(exactText("Встреча успешно забронирована на " + plannedDate));
     }
 }
