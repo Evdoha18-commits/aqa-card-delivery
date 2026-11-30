@@ -30,8 +30,7 @@ public class CardDeliveryTest {
 
         // Заполняем форму
         $("[data-test-id='city'] input").setValue("Москва");
-        $("[data-test-id='date'] input").doubleClick().sendKeys(java.awt.event.KeyEvent.VK_BACK_SPACE);
-        $("[data-test-id='date'] input").setValue(plannedDate);
+        $("[data-test-id='date'] input").clear().setValue(plannedDate);
         $("[data-test-id='name'] input").setValue("Иван Иванов");
         $("[data-test-id='phone'] input").setValue("+79991234567");
 
@@ -39,7 +38,7 @@ public class CardDeliveryTest {
         $("[data-test-id='agreement']").shouldBe(visible).click();
         $("button.button").click();
 
-        // Проверка успешного сообщения
+        // Проверка успешного сообщения (ждем до 15 секунд)
         $(".notification__content")
                 .shouldBe(visible, java.time.Duration.ofSeconds(15))
                 .shouldHave(exactText("Успешно! Встреча успешно запланирована на " + plannedDate));
