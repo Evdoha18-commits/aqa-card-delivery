@@ -1,6 +1,7 @@
 package ru.netology;
 
 import com.codeborne.selenide.Configuration;
+import org.openqa.selenium.Keys;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -16,7 +17,7 @@ public class CardDeliveryTest {
     @BeforeEach
     void setUp() {
         Configuration.baseUrl = "http://localhost:9999";
-        Configuration.browserSize = "1920x1080";
+        // Размер окна не задаём жёстко — замечание ментора
     }
 
     @Test
@@ -28,7 +29,12 @@ public class CardDeliveryTest {
                 .format(DateTimeFormatter.ofPattern("dd.MM.yyyy"));
 
         $("[data-test-id='city'] input").setValue("Москва");
+
+        // Очищаем поле даты от значения по умолчанию
+        $("[data-test-id='date'] input")
+                .press(Keys.chord(Keys.SHIFT, Keys.HOME), Keys.BACK_SPACE);
         $("[data-test-id='date'] input").setValue(plannedDate);
+
         $("[data-test-id='name'] input").setValue("Иван Иванов");
         $("[data-test-id='phone'] input").setValue("+79991234567");
 
